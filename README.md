@@ -4,9 +4,9 @@ A tiny checker: for each host, connect over TLS and print the **key-exchange gro
 issued the certificate**. It is the program from the post
 [My antivirus answered for GitHub](https://samarthya.me/posts/my-antivirus-answered-for-github/) on samarthya.me.
 
-The issuer column is the point. My first version printed only the group, and on my laptop it said GitHub already used
-the post-quantum hybrid `X25519MLKEM768`. It didn't: the antivirus on my laptop was intercepting HTTPS and answering
-for every site, so I had measured my own antivirus. Printing the issuer shows who you are really talking to.
+The issuer column is the point. My first version printed only the group, and on my machine it said GitHub already used
+the post-quantum hybrid `X25519MLKEM768`. It didn't: the antivirus on my machine was intercepting HTTPS and answering
+for every site, so my test only ever saw the antivirus, never GitHub. Printing the issuer shows who you are really talking to.
 
 ## Run it
 
@@ -42,7 +42,7 @@ www.google.com   X25519MLKEM768  issuer: WE2
 
 - **Check the issuer.** A proxy, antivirus or company network that inspects HTTPS presents its own certificate, and
   the group you see is the one *it* chose, not the server's.
-- **Measure from two places**, for example your laptop and a Linux VM or CI runner. If they disagree, find out why.
+- **Measure from two places**, for example your machine and a Linux VM or CI runner. If they disagree, find out why.
 - **Force the question.** The checker reports what the connection ended up with. To ask whether a server accepts the
   hybrid at all, offer only that group:
 
